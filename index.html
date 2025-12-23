@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PERPUST GOOO | UAS</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+    /* RESET */
+    * { box-sizing: border-box; margin:0; padding:0; }
+
+    body {
+        font-family:'Poppins',sans-serif; 
+        margin:0; 
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3e0ff 100%);
+        color:#333; 
+    }
+
+    .container {
+        max-width:450px; 
+        margin:40px auto; 
+        background:#fff; 
+        padding:30px 25px; 
+        border-radius:20px; 
+        box-shadow:0 15px 40px rgba(0,0,0,0.15);
+        transition: transform 0.3s;
+    }
+    .container:hover { transform: translateY(-3px); }
+
+    .hidden { display:none; }
+    h1, h2, h3 { margin-bottom:15px; font-weight:700; }
+    h1 span { color:#4a90e2; }
+    p { color:#555; margin-bottom:20px; }
+
+    /* BUTTONS */
+    .btn-primary,.btn-google,.btn-small,.btn-logout {
+        cursor:pointer; 
+        border:none; 
+        border-radius:12px; 
+        padding:12px 18px; 
+        margin-top:10px; 
+        font-weight:600; 
+        font-size:1rem; 
+        transition: all 0.3s ease;
+    }
+
+    .btn-primary { 
+        background:linear-gradient(90deg,#4a90e2,#3578e5); 
+        color:#fff; 
+        width:100%;
+        box-shadow: 0 5px 15px rgba(74,144,226,0.4);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(74,144,226,0.5); }
+
+    .btn-google { 
+        background:#fff; 
+        color:#333; 
+        border:1px solid #ccc; 
+        display:flex; 
+        align-items:center; 
+        justify-content:center; 
+        font-weight:500;
+        box-shadow:0 5px 15px rgba(0,0,0,0.05);
+    }
+    .btn-google img { margin-right:10px; }
+
+    .btn-small { 
+        background:#f5a623; 
+        color:#fff; 
+        font-size:0.9rem; 
+        padding:8px 14px;
+        box-shadow:0 3px 10px rgba(245,166,35,0.4);
+    }
+    .btn-small:hover { transform: translateY(-1px); }
+
+    .btn-logout { 
+        background:#d32f2f; 
+        color:#fff; 
+        float:right; 
+        margin-top:0; 
+        box-shadow:0 3px 10px rgba(211,47,47,0.4);
+    }
+    .btn-logout:hover { transform: translateY(-1px); }
+
+    /* INPUTS */
+    .input-section { display:flex; flex-direction:column; gap:12px; margin-top:15px; }
+    input, select { 
+        padding:12px; 
+        border-radius:12px; 
+        border:1px solid #ccc; 
+        width:100%; 
+        font-size:1rem;
+        transition: all 0.2s ease;
+    }
+    input:focus, select:focus { border-color:#4a90e2; outline:none; box-shadow:0 0 8px rgba(74,144,226,0.3); }
+
+    .divider { 
+        text-align:center; 
+        margin:20px 0; 
+        position:relative; 
+        font-weight:500; 
+        color:#888;
+    }
+    .divider::before, .divider::after { content:''; position:absolute; top:50%; width:40%; height:1px; background:#ccc; }
+    .divider::before { left:0; } .divider::after { right:0; }
+
+    .avatar { width:55px; height:55px; border-radius:50%; border:2px solid #4a90e2; }
+
+    /* CARD TOTAL */
+    .balance-card { 
+        background:linear-gradient(135deg,#e3f2fd,#c3e0ff); 
+        padding:20px; 
+        border-radius:15px; 
+        margin-top:15px; 
+        text-align:center;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        transition: transform 0.3s;
+    }
+    .balance-card:hover { transform: translateY(-2px); }
+    .balance-card h2 { font-size:2rem; margin:5px 0; }
+    .progress-container { 
+        width:100%; 
+        background:#d0d6de; 
+        border-radius:10px; 
+        margin-top:8px; 
+        height:14px; 
+        overflow:hidden; 
+    }
+    .progress-fill { 
+        height:100%; 
+        width:0%; 
+        background:#4a90e2; 
+        transition:width 0.3s, background 0.3s; 
+        border-radius:10px;
+    }
+
+    /* HISTORY */
+    .history { margin-top:25px; }
+    .item-list { 
+        display:flex; 
+        justify-content:space-between; 
+        margin-bottom:12px; 
+        background:#f0f4f8; 
+        padding:10px 12px; 
+        border-radius:12px; 
+        align-items:center;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+        transition: transform 0.2s;
+    }
+    .item-list:hover { transform: translateY(-2px); background:#e6f0fb; }
+
+    .cat-tag { 
+        font-size:0.8rem; 
+        background:#4a90e2; 
+        color:#fff; 
+        padding:3px 7px; 
+        border-radius:6px; 
+        margin-left:5px; 
+        font-weight:600;
+    }
+
+    .search-box { margin-top:20px; }
+    .search-box input { font-size:1rem; padding:12px; }
+
+    header { display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; }
+
+</style>
+</head>
+<body>
+
+<!-- Landing Page -->
+<div id="landing-view" class="container">
+    <h1>📚 Perpust<span>GOOO</span></h1>
+    <p>Bangkitkan minat baca dan catat buku yang sudah dibaca!</p>
+    <button class="btn-primary" onclick="showLogin()">AYO BACAA</button>
+</div>
+
+<!-- Login Page -->
+<div id="login-view" class="container hidden">
+    <h2>Masuk ke Akun</h2>
+
+    <!-- Single Manual Login/Register -->
+    <div class="input-section">
+        <input type="text" id="username-login" placeholder="Masukkan username">
+        <button class="btn-primary" onclick="loginOrRegisterManual()">Masuk / Daftar</button>
+        <span style="text-align:center; display:block; margin-top:10px;">(Jika username baru, otomatis daftar)</span>
+    </div>
+
+    <div class="divider">atau</div>
+
+    <!-- Google Login -->
+    <button id="btn-login" class="btn-google">
+        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="18">
+        MASUK DENGAN GOOGLE
+    </button>
+    <br>
+    <button class="btn-logout" onclick="showLanding()">Kembali</button>
+</div>
+
+<!-- App Page -->
+<div id="app-view" class="container hidden">
+    <header>
+        <div style="display:flex; align-items:center; gap:10px;">
+            <img id="user-photo" src="" class="avatar">
+            <h2 id="user-name">Halo, PerpustGOOO!</h2>
+        </div>
+        <button class="btn-logout" onclick="logout()">Logout</button>
+    </header>
+
+    <div class="balance-card">
+        <small>Total Buku Dibaca</small>
+        <h2 id="total-display">0</h2>
+        <div class="progress-container">
+            <div id="progress-bar" class="progress-fill"></div>
+        </div>
+        <small id="budget-status">Target: 10 Buku</small>
+    </div>
+
+    <div class="input-section">
+        <input type="text" id="item" placeholder="Judul Buku">
+        <input type="number" id="amount" placeholder="Jumlah Halaman">
+        <select id="category" class="input-select">
+            <option value="Fiksi">📖 Fiksi</option>
+            <option value="Non-Fiksi">📚 Non-Fiksi</option>
+            <option value="Pelajaran">🏫 Pelajaran</option>
+            <option value="Referensi">🔖 Referensi</option>
+        </select>
+        <button class="btn-primary" onclick="tambahCatatan()">Tambah Buku</button>
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="search-input" onkeyup="filterRiwayat()" placeholder="Cari buku di riwayat...">
+    </div>
+
+    <div class="history">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3>Riwayat Buku:</h3>
+            <button onclick="salinLaporan()" class="btn-small">Salin Laporan</button>
+        </div>
+        <ul id="list-pengeluaran"></ul>
+    </div>
+</div>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+
+<script>
+const firebaseConfig = {
+    apiKey: "AIzaSyA13HmtSqCGB6mHuGsp0stH_1qVQjtg_v4",
+    authDomain: "uasprojek-62b2f.firebaseapp.com",
+    projectId: "uasprojek-62b2f",
+    storageBucket: "uasprojek-62b2f.firebasestorage.app",
+    messagingSenderId: "108170226338",
+    appId: "1:108170226338:web:7f2257d3ec62218a4305fb",
+    measurementId: "G-GTSHD6KYM7"
+};
+firebase.initializeApp(firebaseConfig);
+
+let totalSemua = 0;
+const LIMIT_BUDGET = 10;
+let usersManual = [];
+
+// NAVIGATION
+function showLogin() {
+    document.getElementById('landing-view').classList.add('hidden');
+    document.getElementById('login-view').classList.remove('hidden');
+}
+function showLanding() {
+    document.getElementById('login-view').classList.add('hidden');
+    document.getElementById('landing-view').classList.remove('hidden');
+}
+
+// LOGIN
+document.getElementById('btn-login').onclick = function() {
+    const provider = new firebase.auth.GoogleAuthProvider();
+    firebase.auth().signInWithPopup(provider).catch(err=>alert("Gagal login: "+err.message));
+}
+
+// Manual login / daftar
+function loginOrRegisterManual() {
+    const username = document.getElementById('username-login').value.trim();
+    if(!username) return alert("Masukkan username!");
+    if(!usersManual.includes(username)) {
+        usersManual.push(username);
+        alert("Akun baru dibuat!");
+    }
+    enterApp(username);
+}
+
+// Firebase auth state
+firebase.auth().onAuthStateChanged(user => {
+    if(user) enterApp(user.displayName || "User Google", user.photoURL);
+});
+
+// DASHBOARD
+function enterApp(name, photo="https://www.gstatic.com/images/branding/product/1x/avatar_circle_blue_512dp.png") {
+    document.getElementById('login-view').classList.add('hidden');
+    document.getElementById('landing-view').classList.add('hidden');
+    document.getElementById('app-view').classList.remove('hidden');
+    document.getElementById('user-name').innerText = "Halo, " + name + "!";
+    document.getElementById('user-photo').src = photo;
+}
+
+function logout() {
+    firebase.auth().signOut().finally(()=>location.reload());
+}
+
+// CATATAN
+function tambahCatatan() {
+    const item = document.getElementById('item').value;
+    const amount = parseInt(document.getElementById('amount').value);
+    const category = document.getElementById('category').value;
+
+    if(item && amount>0){
+        const list = document.getElementById('list-pengeluaran');
+        const li = document.createElement('li');
+        const idUnik = Date.now();
+        li.setAttribute('id', idUnik);
+        li.className = "item-list";
+        li.innerHTML = `
+            <div><span class="nama-barang">${item}</span> <span class="cat-tag">${category}</span></div>
+            <div style="text-align:right">
+                <strong>${amount} Halaman</strong><br>
+                <button class="btn-small" onclick="hapusItem(${idUnik})">Hapus</button>
+            </div>
+        `;
+        list.prepend(li);
+        totalSemua += 1;
+        updateUI();
+        document.getElementById('item').value="";
+        document.getElementById('amount').value="";
+    } else alert("Isi judul dan jumlah halaman dengan benar!");
+}
+
+function hapusItem(id){
+    document.getElementById(id).remove();
+    totalSemua -= 1;
+    updateUI();
+}
+
+function updateUI() {
+    document.getElementById('total-display').innerText = totalSemua;
+    let persen = (totalSemua/LIMIT_BUDGET)*100;
+    if(persen>100) persen=100;
+    const bar=document.getElementById('progress-bar');
+    bar.style.width = persen + "%";
+    bar.style.background = totalSemua>LIMIT_BUDGET ? "#d32f2f":"#4a90e2";
+    document.getElementById('budget-status').innerText = totalSemua>LIMIT_BUDGET?"Target Tercapai!":"Target: "+LIMIT_BUDGET+" Buku";
+}
+
+function filterRiwayat() {
+    const input=document.getElementById('search-input').value.toLowerCase();
+    const items=document.getElementsByClassName('item-list');
+    for(let i=0;i<items.length;i++){
+        const text=items[i].getElementsByClassName('nama-barang')[0].innerText.toLowerCase();
+        items[i].style.display = text.includes(input)?"flex":"none";
+    }
+}
+
+function salinLaporan() {
+    let teks = `Laporan PerpustGOOO\nTotal Buku Dibaca: ${totalSemua}\n`;
+    const items=document.getElementsByClassName('item-list');
+    for(let i=0;i<items.length;i++){
+        teks+="- "+items[i].getElementsByClassName('nama-barang')[0].innerText+"\n";
+    }
+    navigator.clipboard.writeText(teks);
+    alert("Laporan berhasil disalin!");
+}
+</script>
+</body>
+</html>
